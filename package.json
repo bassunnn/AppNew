@@ -1,0 +1,19 @@
+{
+  "name": "marshrut-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "packages/shared",
+    "apps/api",
+    "apps/mobile"
+  ],
+  "scripts": {
+    "dev:api": "npm run dev --workspace=@marshrut/api",
+    "dev:mobile": "npm run start --workspace=@marshrut/mobile",
+    "build:shared": "npm run build --workspace=@marshrut/shared",
+    "build:api": "npm run build --workspace=@marshrut/api",
+    "build": "npm run build:shared && npm run build:api",
+    "typecheck": "npm run typecheck --workspace=@marshrut/shared && npm run typecheck --workspace=@marshrut/api && npm run typecheck --workspace=@marshrut/mobile",
+    "test": "npm run test --workspace=@marshrut/api"
+  }
+}
